@@ -1,0 +1,47 @@
+---
+import '../styles.css';
+const email = 'contacto@example.com'; // troca pelo teu email
+const servicos = [
+  ['Avaliação de segurança', 'Revisão da tua infraestrutura e aplicações, com um relatório de riscos por prioridade.'],
+  ['Testes de intrusão', 'Testes autorizados e com âmbito definido a sites, APIs e redes.'],
+  ['Proteção na cloud', 'Configuração de identidades, acessos, registos e alertas.'],
+  ['Formação de equipas', 'Sessões práticas sobre phishing, palavras-passe e resposta a incidentes.'],
+];
+---
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Consultoria em cibersegurança (projeto de laboratório)." />
+    <title>Lab CiberSegurança | Consultoria</title>
+  </head>
+  <body>
+    <p class="aviso">Site de teste (laboratório). Não são prestados serviços reais.</p>
+    <main>
+      <section class="hero">
+        <h1>Segurança para pequenas empresas, sem complicações</h1>
+        <p>Encontramos as falhas antes de outros e explicamos como as corrigir.</p>
+        <a class="botao" href={`mailto:${email}?subject=Pedido de diagnóstico`}>Pedir diagnóstico</a>
+      </section>
+      <section>
+        <h2>Serviços</h2>
+        <div class="grelha">
+          {servicos.map(([titulo, texto]) => (
+            <article><h3>{titulo}</h3><p>{texto}</p></article>
+          ))}
+        </div>
+      </section>
+      <section>
+        <h2>Como funciona</h2>
+        <ol>
+          <li>Conversa inicial para definir o âmbito.</li>
+          <li>Autorização escrita antes de qualquer teste.</li>
+          <li>Análise, relatório e plano de correção.</li>
+        </ol>
+      </section>
+    </main>
+    <footer>Lab CiberSegurança · <a href={`mailto:${email}`}>{email}</a></footer>
+  </body>
+</html>
